@@ -1,0 +1,49 @@
+name: Generate Weekly Blog Post
+
+on:
+  schedule:
+    - cron: '17 10 * * 1' # Monday 10:17 UTC (6:17 AM ET)
+  workflow_dispatch: {} # Manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch analytics
+        run: npx tsx scripts/fetch-analytics.ts
+        env:
+          PLAUSIBLE_API_KEY: ${{ secrets.PLAUSIBLE_API_KEY }}
+          PLAUSIBLE_SITE_ID: ${{ secrets.PLAUSIBLE_SITE_ID }}
+
+      - name: Generate blog post
+        run: npx tsx scripts/generate-post.ts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Validate generated post
+        run: npx tsx scripts/validate-post.ts --latest
+
+      - name: Commit and push
+        run: |
+          git config user.name "Neirs Blog Bot"
+          git config user.email "blog-bot@neirstavern.com"
+          git add content/posts/ data/
+          LATEST=$(ls -t content/posts/*.mdx | head -1)
+          TITLE=$(head -5 "$LATEST" | grep '^title:' | sed 's/title: "//' | sed 's/"$//')
+          git commit -m "blog: ${TITLE}" || echo "No changes to commit"
+          git push

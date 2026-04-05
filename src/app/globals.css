@@ -1,26 +1,51 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@plugin "@tailwindcss/typography";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-whiskey: #8B4513;
+  --color-whiskey-light: #A0522D;
+  --color-whiskey-dark: #6B3410;
+  --color-gold: #C9A84C;
+  --color-gold-light: #D4B96A;
+  --color-gold-dark: #A88A3A;
+  --color-tavern-red: #7B1818;
+  --color-tavern-red-light: #9B2020;
+  --color-cream: #FAF7F2;
+  --color-cream-dark: #F0EBE0;
+  --color-ink: #2A1F14;
+  --color-ink-light: #4A3F34;
+  --color-ink-muted: #7A6F64;
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-inter);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+.prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-whiskey-dark);
+  --tw-prose-links: var(--color-whiskey);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-quotes: var(--color-ink-light);
+  --tw-prose-quote-borders: var(--color-gold);
+}
+
+.prose h2 {
+  font-family: var(--font-heading);
+}
+
+.prose h3 {
+  font-family: var(--font-heading);
+}
+
+.prose a:hover {
+  color: var(--color-tavern-red);
 }

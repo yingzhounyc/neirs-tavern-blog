@@ -1,0 +1,74 @@
+{
+  "categories": {
+    "tavern-history": {
+      "weight": 25,
+      "topics": [
+        { "title": "The Blue Pump Room: How It All Began", "used": true, "usedDate": "2026-03-24" },
+        { "title": "Goodfellas and the Bar That Stole the Scene", "used": true, "usedDate": "2026-03-31" },
+        { "title": "Mae West and the Woodhaven Ballroom: Fact vs. Legend", "used": false },
+        { "title": "The Mahogany Bar: A Piece of Furniture Older Than Most Buildings", "used": false },
+        { "title": "Prohibition Nights: How a Queens Speakeasy Survived the Dry Years", "used": false },
+        { "title": "From Stagecoach Stop to Cultural Landmark: The Many Lives of 78th Street", "used": false },
+        { "title": "Anthony Bourdain Walks Into a Bar: When Parts Unknown Came to Woodhaven", "used": false }
+      ]
+    },
+    "queens-culture": {
+      "weight": 20,
+      "topics": [
+        { "title": "Woodhaven: The Queens Neighborhood That Time Almost Forgot", "used": false },
+        { "title": "What the Monopoly Board Gets Right About Queens", "used": false },
+        { "title": "The Oldest Bars in NYC: Where Neir's Stands Among Legends", "used": false },
+        { "title": "Queens: The Borough That Feeds the World", "used": false },
+        { "title": "The J Train to History: A Guide to Queens' Hidden Landmarks", "used": false }
+      ]
+    },
+    "bar-trends": {
+      "weight": 15,
+      "topics": [
+        { "title": "The Neighborhood Bar Revival: Why Locals Are Choosing Authenticity Over Aesthetics", "used": false },
+        { "title": "Classic Cocktails, Told Through the Lens of a 200-Year-Old Bar", "used": false },
+        { "title": "Why Every Great City Needs Its Dive Bars", "used": false },
+        { "title": "The Art of the Tavern Burger: Simple Food, Done Right", "used": false }
+      ]
+    },
+    "community": {
+      "weight": 20,
+      "topics": [
+        { "title": "Community Conquers All: The Loycent Gordon Story", "used": true, "usedDate": "2026-04-07" },
+        { "title": "Saved by the Neighborhood: The January 2020 Fight to Keep Neir's Alive", "used": false },
+        { "title": "Trivia Night at Neir's: Where Strangers Become Regulars", "used": false },
+        { "title": "The Ambassador Program: What It Means to Carry the Torch", "used": false },
+        { "title": "Why Your Local Bar Matters More Than You Think", "used": false }
+      ]
+    },
+    "events": {
+      "weight": 10,
+      "topics": [
+        { "title": "Road to 200: Inside the Annual Block Party", "used": false },
+        { "title": "A Night Out at Neir's: What to Expect When You Visit", "used": false },
+        { "title": "Comedy Night in Queens: Laughs at the Oldest Bar in NYC", "used": false }
+      ]
+    },
+    "behind-the-bar": {
+      "weight": 10,
+      "topics": [
+        { "title": "A Day in the Life of NYC's Oldest Bar", "used": false },
+        { "title": "Stories from the Regulars: Why People Keep Coming Back", "used": false },
+        { "title": "The Wise Guy Cocktail: History in a Glass", "used": false }
+      ]
+    }
+  },
+  "seasonalOverrides": {
+    "1": { "boostCategory": "community", "note": "New Year, fresh starts" },
+    "2": { "boostCategory": "tavern-history", "note": "Black History Month, highlight Loycent Gordon" },
+    "3": { "boostCategory": "tavern-history", "note": "St. Patrick's Day, bar history" },
+    "7": { "boostCategory": "events", "note": "Summer events season" },
+    "10": { "boostCategory": "tavern-history", "note": "Anniversary month, Road to 200" },
+    "12": { "boostCategory": "community", "note": "Holiday season, community gatherings" }
+  },
+  "selectionHistory": [
+    { "date": "2026-03-24", "category": "tavern-history" },
+    { "date": "2026-03-31", "category": "tavern-history" },
+    { "date": "2026-04-07", "category": "community" }
+  ]
+}
